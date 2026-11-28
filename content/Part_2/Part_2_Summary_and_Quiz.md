@@ -2,7 +2,7 @@
 
 **Team Member:** Goh Ye Han (`@LewisYeHan`)
 
-**In this section:** [How It All Connects](#1-how-it-all-connects) · [Key Ideas from Each Section](#2-key-ideas-from-each-section) · [Quiz (21 questions)](#3-self-check-quiz) · [Answer Key](#4-answer-key) · [A Note from Team Mickey Mouse](#a-note-from-team-mickey-mouse) · [References](#5-references)
+**In this section:** [How It All Connects](#1-how-it-all-connects) · [Key Ideas from Each Section](#2-key-ideas-from-each-section) · [Quiz (23 questions)](#3-self-check-quiz) · [Answer Key](#4-answer-key) · [A Note from Team Mickey Mouse](#a-note-from-team-mickey-mouse) · [References](#5-references)
 
 **Learning goals.** By the end of this section, you can:
 * explain how Sections 2.1 to 2.5 connect, using one scholarship example;
@@ -50,7 +50,7 @@ Follow one AI through the module: it decides whether Alex qualifies for a schola
 
 ## 3. Self-Check Quiz
 
-Try all 21 questions, then check Section 4. Part A checks key concepts, Parts B and C apply and evaluate them, and Part D checks the labs in 2.3–2.5. Each of 2.1–2.5 has at least four questions.
+Try all 23 questions, then check Section 4. Part A checks key concepts, Parts B and C apply and evaluate them, Part D checks the labs in 2.3–2.5, and Part E checks game search and local search from 2.5. Each of 2.1–2.5 has at least four questions.
 
 ### Part A: Multiple Choice
 
@@ -188,6 +188,22 @@ A PC's working memory is BeepsAtStart, FiveBeeps, BlackScreen. Forward chaining 
 * C) Breadth-first search always finds the cheapest route; the campus trace was wrong.
 * D) The river puzzle has only one possible plan, so any method finds it.
 
+### Part E: Games and Local Search
+
+**Q22. (Minimax, 2.5 §6.1)** In Figure 2.16, the leaves after move R are 2 and 9. Suppose the 2 is changed to 8, so after R the leaves are 8 and 9. The leaves after L stay 3 and 5. Which move does MAX choose, and what is its value?
+
+* A) L, worth 3
+* B) R, worth 8
+* C) R, worth 9
+* D) L, worth 5
+
+**Q23. (Hill climbing, 2.5 §7.1)** Using the seven scores in §7.1 (2, 4, 6, 5, 3, 7, 9), hill climbing starts at position 5 (score 3) instead of position 1. Where does it stop?
+
+* A) Position 3, score 6
+* B) Position 4, score 5
+* C) Position 7, score 9
+* D) It stays at position 5
+
 ---
 
 ## 4. Answer Key
@@ -220,6 +236,8 @@ The section in brackets says where to revise.
 | **Q19** | **B** | R1 matches and adds POSTFailed, but R2 needs ThreeBeeps (this PC has FiveBeeps), so R2 and then R4 cannot fire. Byte knows the start-up check failed but not why; the full clinic needs R3, the five-beep rule. *(Lab 2.4: Professor Pixel's PC Clinic)* |
 | **Q20** | **B** | Going alone leaves all three together, taking the wolf leaves goat with cabbage, and taking the cabbage leaves wolf with goat. The goat is in both dangerous pairs, so it must go first. *(Lab 2.5: The River Crossing)* |
 | **Q21** | **A** | BFS finds the fewest steps, which is the cheapest plan only when every step costs the same. On the map, S → A → G has 2 steps but 19 minutes, while S → A → C → G has 3 steps and 10 minutes; D is wrong because the puzzle has two 7-crossing plans. *(2.5 §4.1 and §8; Lab 2.5: The River Crossing)* |
+| **Q22** | **B** | MIN picks the lowest leaf after each move: 3 after L and min(8, 9) = 8 after R. MAX picks the higher of 3 and 8, so it plays R and the position is worth 8. C is wrong because MIN will not let MAX reach the 9. *(2.5 §6.1)* |
+| **Q23** | **C** | From position 5 the better neighbor is 6 (score 7), and from 6 it is 7 (score 9). Position 7's only neighbor scores less, so it stops at the highest point. Starting from position 1, it stops at the local maximum (position 3); where hill climbing starts decides whether it gets stuck. *(2.5 §7.1)* |
 
 </details>
 
