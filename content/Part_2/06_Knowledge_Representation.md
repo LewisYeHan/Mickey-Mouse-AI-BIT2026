@@ -295,6 +295,18 @@ A computer retrieves information by following relationships. **Question:** Which
 
 **Answer:** the Engineering Faculty. No single triple stores this answer; the chain of links does. To store it as a **new fact** ("Alex is in the Engineering Faculty"), the system needs a rule such as "IF x studies y as their major AND y belongs to z THEN x is in z", applied with the reasoning methods in [2.2 Logic and Reasoning](05_Logic_and_Reasoning.md).
 
+#### Semantic Network vs Knowledge Graph
+
+Figures 2.6 and 2.11 look alike because they show the same few facts about Alex: both are graphs of labeled links. The differences appear when a graph has to hold real-world data:
+
+| | Semantic network (§4.3) | Knowledge graph |
+|---|---|---|
+| **Size** | A small diagram that a person can draw and read | Millions or billions of facts, stored in a database |
+| **Names** | A label such as "Alex" | A unique ID for every entity, so two people called Alex stay separate (Wikidata, for example, gives Beijing the ID `Q956`) |
+| **Types** | Concepts and individuals are often mixed in one drawing | Every entity has a type, such as Alex INSTANCE-OF Student, usually defined by an ontology (§5.1) |
+| **Format** | Drawn freely, with no fixed format | Standard triples in formats such as RDF, searched with query languages such as SPARQL |
+| **Examples** | Figure 2.6; diagrams in textbooks | Google's Knowledge Graph, Wikidata |
+
 #### Ontology vs Knowledge Graph
 
 | Ontology | Knowledge Graph |
@@ -353,7 +365,7 @@ Sections 4–5 described one university (Beijing Institute of Technology, BIT) i
 |---|---|
 | "KR is just storing data." | It organizes information into structures a program can process. |
 | "Propositional and predicate logic are the same." | Predicate logic also describes objects, properties, relationships and quantifiers. |
-| "A semantic network is exactly a knowledge graph." | Both link concepts, but knowledge graphs define entities and relationships more formally. |
+| "A semantic network is exactly a knowledge graph." | Both link concepts, but a knowledge graph is built for scale: unique IDs, typed entities and standard triple formats (§5.2). |
 | "An ontology is a database." | An ontology defines concepts and meanings; a database stores and manages data. |
 | "Frames are just tables." | Frames can have inheritance and default values; a plain table cannot. |
 | "A knowledge graph understands everything linked to it." | It only stores relationships; rules are needed to derive new conclusions. |
