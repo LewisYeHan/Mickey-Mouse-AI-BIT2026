@@ -86,10 +86,14 @@ There are thousands of apps, but most of them fit into a few groups based on the
 | **Educational** | Learn new skills and track progress | Duolingo, Khan Academy, Moodle |
 | **Graphics** | Edit photos, draw, and design in 2D or 3D | Photoshop, Illustrator, Figma, Blender |
 | **Simulation** | Model real situations to test them safely | MATLAB/Simulink, Microsoft Flight Simulator |
+| **Communication** | Send messages, emails and video calls | Weixin (WeChat), WhatsApp, Outlook, Zoom |
+| **Games** | Play for fun or practice skills | Minecraft, chess apps |
+| **Database** | Store, search and sort large sets of records | Microsoft Access, MySQL Workbench |
 
 A few things to notice:
 * **The type depends on the job, not the company.** Microsoft makes Word (word processing) and Excel (spreadsheet) and publishes Flight Simulator (simulation): three different types from one company.
 * **Some apps fit more than one type.** Canva can make presentations *and* graphics. Blender is used for 3D graphics *and* animation.
+* **Phones run the same types of apps.** Weixin is a communication app on a phone and on a PC; most types in the table have mobile versions.
 * **Simulation software is used where real tests are expensive or dangerous.** Pilots train in flight simulators before flying a real plane, and engineers test a bridge design in software before building it.
 
 ---
