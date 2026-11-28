@@ -2,7 +2,7 @@
 
 **Team Members:** Wong Hiu Chung Samuel (`@Samuel940398`) & Goh Ye Han (`@LewisYeHan`)
 
-**In this section:** [How It All Connects](#1-how-it-all-connects) · [Key Ideas from Each Section](#2-key-ideas-from-each-section) · [Quiz (15 questions)](#3-self-check-quiz) · [Answer Key](#4-answer-key) · [References](#5-references)
+**In this section:** [How It All Connects](#1-how-it-all-connects) · [Key Ideas from Each Section](#2-key-ideas-from-each-section) · [Quiz (19 questions)](#3-self-check-quiz) · [Answer Key](#4-answer-key) · [References](#5-references)
 
 ---
 
@@ -43,7 +43,7 @@ Sections 1.1 to 1.3 describe three layers of software that work together every t
 ---
 
 ## 3. Self-Check Quiz
-Try all 15 questions first, then check your answers in Section 4. Part A checks that you remember the key ideas. Parts B to D ask you to **use** them.
+Try all 19 questions first, then check your answers in Section 4. Part A checks that you remember the key ideas. Parts B to D ask you to **use** them.
 
 ### Part A: Multiple Choice
 
@@ -109,23 +109,43 @@ Try all 15 questions first, then check your answers in Section 4. Part A checks 
 * C) An Electron app
 * D) A web app
 
+**Q11. A text editor needs to save your essay to the SSD. It runs in user space. What does it do?**  
+* A) It writes the data straight into the SSD's blocks
+* B) It makes a system call such as `write()`, and the kernel saves the data for it
+* C) It asks the BIOS to save the file
+* D) It switches itself into kernel space for a moment
+
+**Q12. A buggy Wi-Fi driver crashes on a Linux PC, and the whole system freezes. Which kernel design explains why one driver can bring everything down?**  
+* A) Microkernel
+* B) Monolithic kernel
+* C) Hybrid kernel
+* D) No kernel design could cause this
+
 ### Part C: True or False
 
-**Q11.** Firmware is stored inside the operating system on your SSD.
+**Q13.** Firmware is stored inside the operating system on your SSD.
 
-**Q12.** In a deadlock, the system keeps working but one unlucky process keeps getting skipped.
+**Q14.** In a deadlock, the system keeps working but one unlucky process keeps getting skipped.
 
-**Q13.** Because each running app gets its own private memory space, one app cannot normally read another app's memory.
+**Q15.** Because each running app gets its own private memory space, one app cannot normally read another app's memory.
+
+**Q16.** A laptop's CPU has 8 cores with hyper-threading (16 logical processors). If 20 processes are ready to run at the same moment, the OS must make some of them take turns.
+
+**Q17.** A page fault means that the program has crashed.
 
 ### Part D: Scheduling in Numbers
 
-**Q14. Jobs A = 4, B = 1 and C = 2 arrive at time 0 in that order. What is the average waiting time under Shortest Job First?**  
+**Q18. Jobs A = 4, B = 1 and C = 2 arrive at time 0 in that order. What is the average waiting time under Shortest Job First?**  
 * A) 1.0
 * B) 1.33
 * C) 3.0
 * D) 4.0
 
-**Q15.** A laptop with 8 cores showing 400 processes in Task Manager must be running some of those processes concurrently.
+**Q19. The same jobs (A = 4, B = 1, C = 2, arriving in that order) run under First-Come, First-Served instead. What is the average waiting time?**  
+* A) 1.33
+* B) 2.67
+* C) 3.0
+* D) 4.0
 
 ---
 
@@ -146,11 +166,15 @@ Try all 15 questions first, then check your answers in Section 4. Part A checks 
 | **Q8** | **B** | Beep codes come from POST, which runs before the bootloader and before the screen is set up. *(1.1)* |
 | **Q9** | **D** | RAM is far too full, so the OS spends most of its time moving pages between RAM and disk. That is thrashing. *(1.2)* |
 | **Q10** | **C** | Electron lets one codebase become an installable app on all three desktop systems. Three native apps would take much longer, a Windows-only native app misses macOS and Linux, and a web app runs in a browser tab instead of as a standalone desktop app. *(1.3)* |
-| **Q11** | **False** | Firmware is stored on a chip *inside the device* itself. Drivers are the part that lives inside the OS. *(1.1)* |
-| **Q12** | **False** | That describes **starvation**. In a deadlock, the stuck processes cannot move at all, because each is waiting for something another one holds. *(1.2)* |
-| **Q13** | **True** | With virtual memory, each process has its own address space, and the MMU keeps processes from reaching each other's memory. *(1.2, 1.3)* |
-| **Q14** | **B** | SJF runs B (0–1), C (1–3), then A (3–7). The waiting times are B 0, C 1 and A 3, so the average is 4 ÷ 3 ≈ 1.33. *(1.2)* |
-| **Q15** | **True** | Only 8 cores (16 logical processors) can run at the same moment, so the other processes must take turns: that is concurrency. The cores themselves run in parallel. *(1.2)* |
+| **Q11** | **B** | Apps in user space cannot reach the hardware themselves. The app makes a system call, and the kernel does the work safely and returns the result. *(1.3 Step 4)* |
+| **Q12** | **B** | Linux uses a monolithic kernel: drivers run inside the kernel, so one bug can crash the whole system. In a microkernel the driver would run outside the kernel and could be restarted. *(1.2)* |
+| **Q13** | **False** | Firmware is stored on a chip *inside the device* itself. Drivers are the part that lives inside the OS. *(1.1)* |
+| **Q14** | **False** | That describes **starvation**. In a deadlock, the stuck processes cannot move at all, because each is waiting for something another one holds. *(1.2)* |
+| **Q15** | **True** | With virtual memory, each process has its own address space, and the MMU keeps processes from reaching each other's memory. *(1.2, 1.3)* |
+| **Q16** | **True** | Only 16 logical processors can run at the same moment, so at least four of the 20 ready processes must wait for a turn: that is concurrency. The cores themselves run in parallel. *(1.2)* |
+| **Q17** | **False** | A page fault only means the program needs a page that is not in RAM yet. The OS fetches it from the disk and the program carries on. Many page faults at once can lead to thrashing. *(1.2)* |
+| **Q18** | **B** | SJF runs B (0–1), C (1–3), then A (3–7). The waiting times are B 0, C 1 and A 3, so the average is 4 ÷ 3 ≈ 1.33. *(1.2)* |
+| **Q19** | **C** | FCFS runs A (0–4), B (4–5), then C (5–7). The waiting times are A 0, B 4 and C 5, so the average is 9 ÷ 3 = 3.0, more than SJF's 1.33 because the long job goes first. *(1.2)* |
 
 
 </details>
